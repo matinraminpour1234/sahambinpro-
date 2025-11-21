@@ -1,0 +1,52 @@
+:root{
+  --bg: #0b0f12;
+  --panel: #0f1620;
+  --muted: #9aa6b2;
+  --accent: #00c2a8;
+  --danger: #ff6b6b;
+  --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box;font-family: "Vazirmatn", Inter, system-ui, sans-serif;}
+html,body,#app{height:100%;margin:0;background:linear-gradient(180deg,#051217 0%, #07131a 100%);color:#e6f0f2}
+#app{display:flex;gap:18px;padding:18px}
+
+/* Sidebar */
+.sidebar{
+  width:340px;
+  background:var(--panel);
+  border-radius:12px;
+  padding:18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  display:flex;flex-direction:column;
+}
+.brand h1{margin:0;font-size:18px}
+.brand h1 span{color:var(--accent)}
+.brand small{color:var(--muted)}
+
+.controls{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.controls label{font-size:13px;color:var(--muted)}
+.controls input{
+  background:var(--glass);border:1px solid rgba(255,255,255,0.03);
+  padding:8px;border-radius:8px;color:#e6f0f2;
+}
+.btn-row{display:flex;gap:8px;margin-top:8px}
+.btn{padding:8px 10px;border-radius:8px;border:none;cursor:pointer;background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+.btn.primary{background:linear-gradient(90deg,#00c2a8,#00a8d6);color:#012; font-weight:600}
+.sidebar-footer{margin-top:auto;font-size:12px;color:var(--muted)}
+
+/* Main area */
+.main{flex:1;display:flex;flex-direction:column;gap:12px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:10px}
+.topbar h2{margin:0}
+.topbar p{margin:0;color:var(--muted)}
+.content{display:flex;gap:12px;height:calc(100% - 80px)}
+.left-panel{flex:2;display:flex;flex-direction:column;gap:12px}
+.right-panel{width:380px;background:var(--panel);border-radius:12px;padding:12px;overflow:auto}
+.table-wrap{background:rgba(255,255,255,0.02);border-radius:8px;padding:8px;max-height:320px;overflow:auto}
+table{width:100%;border-collapse:collapse;color:#e6f0f2}
+thead th{position:sticky;top:0;background:rgba(0,0,0,0.2);padding:8px;text-align:right}
+tbody td{padding:8px;border-top:1px solid rgba(255,255,255,0.02);text-align:right}
+.details p{color:var(--muted)}
+#analysisReason p{color:var(--muted)}
+.actions .btn{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}

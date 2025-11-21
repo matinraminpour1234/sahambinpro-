@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>سهام‌بین PRO — سیگنال حرفه‌ای (دارک)</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>سهام‌بین <span>PRO</span></h1>
+        <small>نسخه آنلاین — سطح ۲</small>
+      </div>
+
+      <section class="controls">
+        <label>نمادها (ویرگول جدا)</label>
+        <input id="symbolsInput" placeholder="مثال: فملی,فولاد,خودرو" />
+
+        <label>تاریخ شروع</label>
+        <input id="fromDate" type="date"/>
+
+        <label>تاریخ پایان</label>
+        <input id="toDate" type="date"/>
+
+        <label>API URL (اختیاری)</label>
+        <input id="apiUrl" placeholder="https://api.example.com/stock/{symbol}/history" />
+
+        <label>API Key (اختیاری)</label>
+        <input id="apiKey" placeholder="کلید API اگر داری" />
+
+        <div class="btn-row">
+          <button id="loadBtn" class="btn primary">بارگذاری و تحلیل</button>
+          <button id="simulateBtn" class="btn">شبیه‌سازی نماد اول</button>
+        </div>
+
+        <label>TP (حد سود پیش‌فرض %)</label>
+        <input id="tpPercent" type="number" value="7" />
+
+        <label>SL (حد ضرر پیش‌فرض %)</label>
+        <input id="slPercent" type="number" value="3" />
+
+        <label>سرمایه هر نماد (تومان)</label>
+        <input id="capitalPerSymbol" type="number" value="10000000" />
+      </section>
+
+      <footer class="sidebar-footer">
+        <small>توضیح: برای دیتا واقعی، آدرس API و الگوی {symbol},{from},{to} را وارد کنید.</small>
+      </footer>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2 id="statusTitle">آماده</h2>
+          <p id="statusMsg">نمادها را وارد کن و «بارگذاری و تحلیل» را بزن.</p>
+        </div>
+        <div class="actions">
+          <button id="downloadReport" class="btn">دانلود گزارش CSV</button>
+        </div>
+      </div>
+
+      <section class="content">
+        <div class="left-panel">
+          <canvas id="priceChart" height="320"></canvas>
+
+          <div class="table-wrap">
+            <table id="resultsTable">
+              <thead>
+                <tr>
+                  <th>نماد</th>
+                  <th>وضعیت</th>
+                  <th>قیمت آخر</th>
+                  <th>ورود</th>
+                  <th>TP</th>
+                  <th>SL</th>
+                  <th>ریسک</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="right-panel">
+          <h3>جزئیات نماد</h3>
+          <div id="symbolDetails" class="details">
+            <p>نمادی انتخاب نشده</p>
+          </div>
+
+          <h3>دلیل و معیارها</h3>
+          <div id="analysisReason"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
